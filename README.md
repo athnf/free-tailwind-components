@@ -1,15 +1,22 @@
-# 🚀 Free Tailwind UI Components
+# ⚡ Free Tailwind UI / UX Components
 
-A growing collection of **free, copy–paste ready UI components** built with **Tailwind CSS (CDN)** — fast, clean, and zero hassle.
+A **high-quality collection of free UI & UX components** built with **Tailwind CSS (CDN)** — clean, modern, and insanely easy to use.
 
-This repository is made for developers who want to **build faster** without wasting time on UI setup or design decisions.
+This repo exists for developers who want to **ship faster**, skip boring UI setup, and focus on building real features.
 
-### Why this repo?
+No fluff. No over-engineering. Just solid components.
 
-* ⚡ Instant usage (copy → paste → done)
-* 🧩 Modular components
-* 🎯 Minimal & practical
-* 💼 Safe for personal **and commercial** projects
+---
+
+## 🔥 What You Get
+
+* 🎨 **UI + UX focused components** (not just pretty, but usable)
+* ⚡ Copy–paste ready
+* 🧩 Modular & reusable
+* 🆓 100% free
+* 💼 Safe for personal & commercial use
+
+> 📅 **Weekly updates:** 3–5 new components added **every week**.
 
 ---
 
@@ -18,12 +25,11 @@ This repository is made for developers who want to **build faster** without wast
 All components are:
 
 * ✅ Ready to use
-* ✅ No build tools required
 * ✅ Tailwind CDN only
+* ✅ No build tools
 * ✅ Easy to customize
-* ✅ Production-friendly
-
-> This repo will be **updated regularly** with new components.
+* ✅ Clean & modern design
+* ✅ Developer-friendly structure
 
 ---
 
@@ -35,7 +41,7 @@ Currently available:
 2. **Dark / Light Mode Toggle**
 3. **Dashboard Cards**
 
-> More components coming soon.
+> More components are added weekly. Stay tuned 👀
 
 ---
 
@@ -45,7 +51,7 @@ Currently available:
 2. Open `index.html`
 3. Copy the HTML inside the `<body>` tag
 4. Paste it into your project
-5. Include the Tailwind CDN
+5. Include Tailwind CDN
 
 ### Tailwind CDN
 
@@ -53,7 +59,7 @@ Currently available:
 <script src="https://cdn.tailwindcss.com"></script>
 ```
 
-That’s it. **No extra setup needed.**
+That’s it. **No setup, no build step, no headache.**
 
 ---
 
@@ -69,28 +75,40 @@ That’s it. **No extra setup needed.**
 
 Free to use for **personal and commercial projects**.
 
-No attribution required — but always appreciated 🙌
+**Credit stays included.**
+
+Attribution is not mandatory, but highly appreciated 🤍
 
 ---
 
-## 🙌 Credits
+## 🙌 Creator
 
-Created by **@athnf**
+Built & maintained by **@athnf**
 
-Questions, feedback, or suggestions?
+Feedback, ideas, or requests?
 
 DM on Instagram → **@athnf_**
 
 ---
 
-## ⭐ Support
+## ☕ Support This Project
 
-If this repo helps you:
+If this repo helps you and you want to support the work:
+
+👉 [https://saweria.co/athnf](https://saweria.co/athnf)
+
+Totally optional — but massively appreciated 🙏
+
+---
+
+## ⭐ Support on GitHub
+
+Help this project grow:
 
 * ⭐ Star the repository
-* 🔁 Share it with others
+* 🔁 Share it with fellow devs
 
-It really helps the project grow. Thanks a lot! 🔥
+Every bit of support matters. Thank you! 🚀
 
 ---
 
@@ -99,5 +117,5 @@ It really helps the project grow. Thanks a lot! 🔥
 Use this for **GitHub → About → Description**:
 
 ```
-Free, copy–paste ready Tailwind UI components using Tailwind CSS CDN. No build tools required.
+Free Tailwind UI & UX components. Copy–paste ready, CDN only, no build tools. Weekly updates.
 ```
