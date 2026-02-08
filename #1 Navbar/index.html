@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<!-- 
+  SaaS Navbar Template v1.0
+  Free template by @athnf
+  Assets & template are FREE TO USE
+  Credit required — follow on GitHub 🙏
+-->
+
+<html lang="en" class="scroll-smooth">
+<head>
+    <!-- =========================
+         BASIC META CONFIG
+    ========================== -->
+
+    <!-- Character encoding -->
+    <meta charset="UTF-8">
+
+    <!-- Responsive scaling for mobile devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Page title (change this for your product/app name) -->
+    <title>SaaS Navbar Template - @athnf</title>
+    
+    <!-- =========================
+         TAILWIND CSS CDN
+         No build tools required
+    ========================== -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- =========================
+         GOOGLE FONT (INTER)
+         Clean & modern UI font
+    ========================== -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- =========================
+         TAILWIND CUSTOM CONFIG
+         Extend default theme
+    ========================== -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    /* Custom font */
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    /* Custom colors */
+                    colors: {
+                        /* Used for subtle borders */
+                        border: 'rgba(255, 255, 255, 0.08)',
+                        /* Main dark background */
+                        surface: '#0A0A0A',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-surface text-gray-400 font-sans antialiased">
+<!-- 
+  BODY STYLES:
+  - Dark background
+  - Soft gray text
+  - Smooth font rendering
+-->
+
+<!-- =====================================================
+     NAVBAR (FIXED ON TOP)
+     - Sticky
+     - Blur background
+     - Responsive (desktop + mobile)
+====================================================== -->
+<nav class="fixed top-0 w-full z-50 border-b border-border bg-surface/80 backdrop-blur-md transition-all">
+
+    <!-- Container to limit max width -->
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+
+        <!-- Navbar height & layout -->
+        <div class="flex items-center justify-between h-16">
+
+            <!-- =====================
+                 LOGO / BRAND
+            ====================== -->
+            <div class="flex-shrink-0 cursor-pointer">
+                <a href="#" class="flex items-center gap-2 group">
+                    <!-- Brand text (customize name here) -->
+                    <span class="text-white font-semibold tracking-tight text-lg group-hover:opacity-80 transition-opacity">
+                        Untitled<span class="text-gray-500">UI</span>
+                    </span>
+                </a>
+            </div>
+
+            <!-- =====================
+                 DESKTOP NAV LINKS
+                 Hidden on mobile
+            ====================== -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#" class="text-sm font-medium hover:text-white transition-colors">Products</a>
+                <a href="#" class="text-sm font-medium hover:text-white transition-colors">Changelog</a>
+                <a href="#" class="text-sm font-medium hover:text-white transition-colors">Pricing</a>
+                <a href="#" class="text-sm font-medium hover:text-white transition-colors">Docs</a>
+            </div>
+
+            <!-- =====================
+                 DESKTOP ACTIONS
+                 (Auth / CTA)
+            ====================== -->
+            <div class="hidden md:flex items-center gap-4">
+                <a href="#" class="text-sm font-medium hover:text-white transition-colors">
+                    Sign in
+                </a>
+
+                <!-- Primary CTA button -->
+                <a href="#" class="bg-white text-black px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-200 transition-colors">
+                    Get Started
+                </a>
+            </div>
+
+            <!-- =====================
+                 MOBILE MENU BUTTON
+                 Visible only on mobile
+            ====================== -->
+            <div class="flex md:hidden">
+                <button 
+                    id="menu-toggle" 
+                    type="button" 
+                    class="text-gray-300 hover:text-white focus:outline-none"
+                    aria-label="Toggle menu"
+                >
+                    <!-- Hamburger icon -->
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- =================================================
+         MOBILE DROPDOWN MENU
+         - Hidden by default
+         - Toggled via JS
+    ================================================== -->
+    <div id="mobile-menu" class="hidden md:hidden border-b border-border bg-surface">
+
+        <div class="px-6 py-4 space-y-3">
+            <!-- Mobile navigation links -->
+            <a href="#" class="block text-sm font-medium text-gray-300 hover:text-white">Products</a>
+            <a href="#" class="block text-sm font-medium text-gray-300 hover:text-white">Changelog</a>
+            <a href="#" class="block text-sm font-medium text-gray-300 hover:text-white">Pricing</a>
+            <a href="#" class="block text-sm font-medium text-gray-300 hover:text-white">Docs</a>
+
+            <!-- Divider -->
+            <div class="pt-4 mt-4 border-t border-border flex flex-col gap-3">
+                <a href="#" class="block text-center text-sm font-medium text-gray-300 hover:text-white">
+                    Sign in
+                </a>
+
+                <!-- Mobile CTA -->
+                <a href="#" class="block text-center bg-white text-black px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-gray-200">
+                    Get Started
+                </a>
+            </div>
+
+            <!-- =====================
+                 TEMPLATE CREDIT
+            ====================== -->
+            <div class="pt-4 pb-2 text-center">
+                <p class="text-[10px] text-gray-600 uppercase tracking-widest">
+                    Free template & assets by @athnf — follow on GitHub
+                </p>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- =====================================================
+     PAGE CONTENT (EXAMPLE)
+====================================================== -->
+<section class="pt-32 px-6 lg:px-8 max-w-7xl mx-auto min-h-screen">
+    <div class="max-w-2xl">
+        <h1 class="text-4xl md:text-5xl font-semibold text-white tracking-tight mb-6">
+            Build whatever you want.
+        </h1>
+        <p class="text-lg text-gray-500 leading-relaxed">
+            This navbar stays on top. The background blurs content underneath.
+            Built with pure Tailwind CSS. No custom CSS files required.
+        </p>
+    </div>
+</section>
+
+<!-- =====================================================
+     JAVASCRIPT
+     - Mobile menu toggle
+     - Simple & beginner-friendly
+====================================================== -->
+<script>
+    // Get button and menu elements
+    const btn = document.getElementById('menu-toggle');
+    const menu = document.getElementById('mobile-menu');
+
+    // Toggle mobile menu visibility
+    btn.addEventListener('click', () => {
+        menu.classList.toggle('hidden');
+    });
+</script>
+
+</body>
+</html>

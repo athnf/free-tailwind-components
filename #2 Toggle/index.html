@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<!-- 
+  Dark Mode Switcher Template
+  Free template & assets by @athnf
+  Open for personal & commercial use
+  Credit required — follow @athnf on GitHub 🤝
+-->
+
+<html lang="en">
+<head>
+    <!-- =========================
+         BASIC META CONFIG
+    ========================== -->
+
+    <!-- Character encoding -->
+    <meta charset="UTF-8">
+
+    <!-- Responsive viewport for mobile & desktop -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Page title (edit this for your project name) -->
+    <title>Dark Mode Template • @athnf</title>
+    
+    <!-- =========================
+         TAILWIND CSS CDN
+         No build tools needed
+    ========================== -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- =========================
+         TAILWIND CONFIG
+         Dark mode + theme extension
+    ========================== -->
+    <script>
+        tailwind.config = {
+            /* Enable class-based dark mode */
+            darkMode: 'class',
+
+            theme: {
+                extend: {
+                    /* Default font */
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+
+                    /* Custom color palette */
+                    colors: {
+                        /* Main dark background */
+                        darkbg: '#0F172A',
+
+                        /* Card / surface color */
+                        darkcard: '#1E293B',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- =========================
+         DARK MODE INIT SCRIPT
+         Prevents flickering on load
+    ========================== -->
+    <script>
+        /*
+          Priority order:
+          1. User preference (localStorage)
+          2. System preference (OS / browser)
+        */
+        if (
+            localStorage.getItem('color-theme') === 'dark' ||
+            (
+                !('color-theme' in localStorage) &&
+                window.matchMedia('(prefers-color-scheme: dark)').matches
+            )
+        ) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+
+    <!-- =========================
+         GLOBAL TRANSITION
+         Lightweight & smooth
+    ========================== -->
+    <style>
+        /* Smooth transition for background & text only */
+        body {
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+    </style>
+</head>
+
+<!-- =====================================================
+     BODY
+     - Centered layout
+     - Auto dark / light support
+====================================================== -->
+<body class="bg-gray-50 text-slate-900 dark:bg-darkbg dark:text-white flex items-center justify-center min-h-screen">
+
+    <!-- Main container -->
+    <div class="text-center space-y-8">
+        
+        <!-- =====================
+             HEADER / DESCRIPTION
+        ====================== -->
+        <div class="space-y-2">
+            <p class="text-xs font-bold tracking-widest text-blue-600 dark:text-blue-400 uppercase">
+                Template by @athnf
+            </p>
+
+            <h1 class="text-4xl font-black tracking-tight">
+                Dark Mode 
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-500">
+                    Switcher
+                </span>
+            </h1>
+
+            <p class="text-slate-500 dark:text-slate-400">
+                Production ready. No flickering. LocalStorage saved.
+            </p>
+        </div>
+
+        <!-- =====================
+             TOGGLE BUTTON
+        ====================== -->
+        <button 
+            id="theme-toggle"
+            type="button"
+            class="group relative inline-flex items-center gap-3 px-6 py-3 rounded-full 
+                   bg-white dark:bg-darkcard 
+                   border border-gray-200 dark:border-slate-700 
+                   shadow-xl hover:shadow-2xl 
+                   transition-all duration-300 
+                   hover:-translate-y-1 
+                   active:scale-95 active:shadow-sm"
+        >
+            <!-- LIGHT MODE ICON (Sun) -->
+            <!-- Appears when dark mode is active -->
+            <svg 
+                id="theme-toggle-light-icon"
+                class="hidden w-5 h-5 text-amber-500 animate-spin-slow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+            >
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                    d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 100 2h1z">
+                </path>
+            </svg>
+
+            <!-- DARK MODE ICON (Moon) -->
+            <!-- Appears when light mode is active -->
+            <svg 
+                id="theme-toggle-dark-icon"
+                class="hidden w-5 h-5 text-blue-400 transform -rotate-12"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+            >
+                <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+            </svg>
+
+            <!-- Button text -->
+            <span class="text-sm font-semibold text-slate-700 dark:text-slate-200">
+                <span class="block dark:hidden">Switch to Dark</span>
+                <span class="hidden dark:block">Switch to Light</span>
+            </span>
+        </button>
+    </div>
+
+    <!-- =====================================================
+         JAVASCRIPT LOGIC
+         Dark / Light mode controller
+    ====================================================== -->
+    <script>
+        // Grab elements
+        var themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
+        var themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+        var themeToggleBtn = document.getElementById('theme-toggle');
+
+        /* =========================
+           1. INITIAL STATE CHECK
+           Runs on page load
+        ========================== */
+        if (
+            localStorage.getItem('color-theme') === 'dark' ||
+            (
+                !('color-theme' in localStorage) &&
+                window.matchMedia('(prefers-color-scheme: dark)').matches
+            )
+        ) {
+            // Dark mode active → show Sun icon
+            themeToggleLightIcon.classList.remove('hidden');
+            document.documentElement.classList.add('dark');
+        } else {
+            // Light mode active → show Moon icon
+            themeToggleDarkIcon.classList.remove('hidden');
+            document.documentElement.classList.remove('dark');
+        }
+
+        /* =========================
+           2. CLICK EVENT
+           Toggle theme + save state
+        ========================== */
+        themeToggleBtn.addEventListener('click', function () {
+
+            // Swap icons
+            themeToggleDarkIcon.classList.toggle('hidden');
+            themeToggleLightIcon.classList.toggle('hidden');
+
+            // Main toggle logic
+            if (localStorage.getItem('color-theme')) {
+                if (localStorage.getItem('color-theme') === 'light') {
+                    document.documentElement.classList.add('dark');
+                    localStorage.setItem('color-theme', 'dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                    localStorage.setItem('color-theme', 'light');
+                }
+            } else {
+                // Fallback if localStorage is empty
+                if (document.documentElement.classList.contains('dark')) {
+                    document.documentElement.classList.remove('dark');
+                    localStorage.setItem('color-theme', 'light');
+                } else {
+                    document.documentElement.classList.add('dark');
+                    localStorage.setItem('color-theme', 'dark');
+                }
+            }
+        });
+    </script>
+</body>
+</html>

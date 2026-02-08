@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<!-- 
+  3x Hamburger Menu Animations
+  Free UI asset & template by @athnf
+  Open for personal & commercial use
+  Credit required — follow @athnf on GitHub 🤝
+-->
+
+<html lang="en">
+<head>
+    <!-- =========================
+         BASIC META CONFIG
+    ========================== -->
+
+    <!-- Character encoding -->
+    <meta charset="UTF-8">
+
+    <!-- Responsive viewport -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Page title -->
+    <title>3x Hamburger Animations • @athnf</title>
+    
+    <!-- =========================
+         TAILWIND CSS CDN
+         No build step required
+    ========================== -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- =========================
+         GOOGLE FONT
+         Clean & modern typography
+    ========================== -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- =========================
+         TAILWIND CONFIG
+         Custom font & animation curve
+    ========================== -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    /* Default font */
+                    fontFamily: { 
+                        sans: ['Inter', 'sans-serif'] 
+                    },
+
+                    /* Custom easing for scale animation */
+                    transitionTimingFunction: {
+                        'bounce-in': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<!-- =====================================================
+     BODY
+     Neutral background for UI preview
+====================================================== -->
+<body class="bg-gray-50 text-gray-900 pb-20">
+
+    <!-- =====================
+         HEADER / INTRO
+    ====================== -->
+    <div class="max-w-4xl mx-auto pt-16 pb-12 px-6 text-center">
+        <p class="text-xs font-bold tracking-widest text-blue-600 uppercase mb-2">
+            Asset #3 by @athnf
+        </p>
+        <h1 class="text-4xl font-black tracking-tight mb-4">
+            Hamburger Menu <br> Animations
+        </h1>
+        <p class="text-gray-500">
+            Three production-ready styles. Pure Tailwind + Vanilla JS. Accessible.
+        </p>
+    </div>
+
+    <!-- =====================================================
+         STYLE 1: SLIDE MENU
+         Left sidebar + overlay
+====================================================== -->
+    <section class="max-w-md mx-auto mb-12 bg-white rounded-3xl shadow-xl overflow-hidden border border-gray-100 relative h-[400px]">
+        
+        <!-- Top bar -->
+        <div class="absolute top-0 w-full p-6 flex justify-between items-center z-20 bg-white/90 backdrop-blur-sm">
+            <span class="font-bold text-lg">Style 1: Slide</span>
+            
+            <!-- Hamburger button -->
+            <button 
+                id="btn-slide" 
+                class="group p-2 rounded-md hover:bg-gray-100 focus:outline-none z-50 relative"
+                aria-label="Toggle Menu"
+            >
+                <!-- Hamburger lines -->
+                <div class="w-6 flex flex-col items-end gap-1.5">
+                    <span id="line1-slide" class="block w-6 h-0.5 bg-black transition-all duration-300 origin-center"></span>
+                    <span id="line2-slide" class="block w-4 h-0.5 bg-black transition-all duration-300 group-hover:w-6"></span>
+                    <span id="line3-slide" class="block w-6 h-0.5 bg-black transition-all duration-300 origin-center"></span>
+                </div>
+            </button>
+        </div>
+
+        <!-- Slide menu panel -->
+        <div 
+            id="menu-slide"
+            class="absolute top-0 left-0 w-64 h-full bg-gray-900 text-white 
+                   transform -translate-x-full transition-transform duration-300 
+                   z-40 shadow-2xl flex flex-col pt-24 px-6"
+        >
+            <a href="#" class="text-xl font-medium mb-4 hover:text-gray-300 transition-colors">Home</a>
+            <a href="#" class="text-xl font-medium mb-4 hover:text-gray-300 transition-colors">About</a>
+            <a href="#" class="text-xl font-medium mb-4 hover:text-gray-300 transition-colors">Services</a>
+            <a href="#" class="text-xl font-medium mb-4 hover:text-gray-300 transition-colors">Contact</a>
+            
+            <!-- Footer credit -->
+            <div class="mt-auto pb-8 text-xs text-gray-500">
+                &copy; 2024 @athnf template
+            </div>
+        </div>
+
+        <!-- Overlay (click to close) -->
+        <div 
+            id="overlay-slide"
+            class="absolute inset-0 bg-black/50 z-30 opacity-0 pointer-events-none transition-opacity duration-300"
+        ></div>
+
+        <!-- Dummy content -->
+        <div class="h-full flex items-center justify-center bg-gray-50">
+            <p class="text-gray-400 text-sm">Content Area</p>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         STYLE 2: FADE FULLSCREEN
+         Opacity + stagger animation
+====================================================== -->
+    <section class="max-w-md mx-auto mb-12 bg-black text-white rounded-3xl shadow-xl overflow-hidden border border-gray-800 relative h-[400px]">
+        
+        <!-- Top bar -->
+        <div class="absolute top-0 w-full p-6 flex justify-between items-center z-50">
+            <span class="font-bold text-lg">Style 2: Fade</span>
+            
+            <!-- Toggle button -->
+            <button id="btn-fade" class="relative z-50 p-2 focus:outline-none" aria-label="Toggle Menu">
+                <div class="w-6 h-6 relative flex items-center justify-center">
+                    <!-- Open icon -->
+                    <svg 
+                        id="icon-open-fade"
+                        class="w-6 h-6 absolute transition-all duration-300 opacity-100 rotate-0 scale-100"
+                        fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                    >
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+
+                    <!-- Close icon -->
+                    <svg 
+                        id="icon-close-fade"
+                        class="w-6 h-6 absolute transition-all duration-300 opacity-0 -rotate-90 scale-50"
+                        fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                    >
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </div>
+            </button>
+        </div>
+
+        <!-- Fullscreen menu -->
+        <div 
+            id="menu-fade"
+            class="absolute inset-0 bg-black/95 backdrop-blur-xl z-40 
+                   flex flex-col items-center justify-center 
+                   opacity-0 invisible transition-all duration-500 ease-in-out"
+        >
+            <nav class="text-center space-y-6">
+                <!-- Each item animates upward with delay -->
+                <a href="#" class="block text-3xl font-bold tracking-tighter hover:text-blue-500 transition-all duration-300 transform translate-y-4 opacity-0 slide-up-item">Work</a>
+                <a href="#" class="block text-3xl font-bold tracking-tighter hover:text-blue-500 transition-all duration-300 delay-100 transform translate-y-4 opacity-0 slide-up-item">Studio</a>
+                <a href="#" class="block text-3xl font-bold tracking-tighter hover:text-blue-500 transition-all duration-300 delay-200 transform translate-y-4 opacity-0 slide-up-item">Careers</a>
+            </nav>
+        </div>
+
+        <!-- Background content -->
+        <div class="h-full flex items-center justify-center bg-gray-900">
+            <p class="text-gray-600 text-sm">Background Content</p>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         STYLE 3: SCALE DROPDOWN
+         App-style popover menu
+====================================================== -->
+    <section class="max-w-md mx-auto mb-12 bg-white rounded-3xl shadow-xl overflow-hidden border border-gray-100 relative h-[400px]">
+        
+        <!-- Top bar -->
+        <div class="absolute top-0 w-full p-6 flex justify-between items-center z-20">
+            <span class="font-bold text-lg text-gray-800">Style 3: Scale</span>
+            
+            <!-- Floating action button -->
+            <button 
+                id="btn-scale"
+                class="bg-blue-600 hover:bg-blue-700 text-white rounded-full p-3 
+                       shadow-lg hover:shadow-blue-500/30 transition-all duration-300 
+                       active:scale-90 z-50"
+                aria-label="Menu"
+            >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 
+                             1 1 0 010 2zm0 7a1 1 0 110-2 
+                             1 1 0 010 2zm0 7a1 1 0 110-2 
+                             1 1 0 010 2z"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Dropdown menu -->
+        <div 
+            id="menu-scale"
+            class="absolute top-20 right-6 w-56 bg-white rounded-2xl shadow-2xl 
+                   border border-gray-100 p-2 
+                   transform scale-90 opacity-0 invisible origin-top-right 
+                   transition-all duration-300 ease-bounce-in z-40"
+        >
+            <div class="p-4 border-b border-gray-100">
+                <p class="text-sm font-bold text-gray-900">User Settings</p>
+                <p class="text-xs text-gray-500">manage your account</p>
+            </div>
+
+            <div class="py-2">
+                <a href="#" class="block px-4 py-2 rounded-lg text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">Profile</a>
+                <a href="#" class="block px-4 py-2 rounded-lg text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">Billing</a>
+                <a href="#" class="block px-4 py-2 rounded-lg text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">Notifications</a>
+            </div>
+
+            <div class="border-t border-gray-100 pt-2">
+                <a href="#" class="block px-4 py-2 rounded-lg text-sm text-red-500 hover:bg-red-50 transition-colors">
+                    Logout
+                </a>
+            </div>
+        </div>
+
+        <!-- App preview -->
+        <div class="h-full flex items-center justify-center bg-blue-50/50">
+            <p class="text-blue-300 text-sm">App Interface</p>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         JAVASCRIPT LOGIC
+         Clean, readable, beginner-safe
+====================================================== -->
+    <script>
+        /* =================================================
+           LOGIC 1: SLIDE MENU
+        ================================================= */
+        const btnSlide = document.getElementById('btn-slide');
+        const menuSlide = document.getElementById('menu-slide');
+        const overlaySlide = document.getElementById('overlay-slide');
+
+        // Hamburger lines
+        const l1 = document.getElementById('line1-slide');
+        const l2 = document.getElementById('line2-slide');
+        const l3 = document.getElementById('line3-slide');
+
+        btnSlide.addEventListener('click', () => {
+            const isClosed = menuSlide.classList.contains('-translate-x-full');
+
+            if (isClosed) {
+                // OPEN
+                menuSlide.classList.remove('-translate-x-full');
+                overlaySlide.classList.remove('opacity-0', 'pointer-events-none');
+
+                // Animate icon to X
+                l1.classList.add('rotate-45', 'translate-y-2');
+                l2.classList.add('opacity-0', 'w-0');
+                l3.classList.add('-rotate-45', '-translate-y-2');
+            } else {
+                // CLOSE
+                menuSlide.classList.add('-translate-x-full');
+                overlaySlide.classList.add('opacity-0', 'pointer-events-none');
+
+                // Reset icon
+                l1.classList.remove('rotate-45', 'translate-y-2');
+                l2.classList.remove('opacity-0', 'w-0');
+                l3.classList.remove('-rotate-45', '-translate-y-2');
+            }
+        });
+
+        // Close on overlay click
+        overlaySlide.addEventListener('click', () => {
+            btnSlide.click();
+        });
+
+        /* =================================================
+           LOGIC 2: FADE MENU
+        ================================================= */
+        const btnFade = document.getElementById('btn-fade');
+        const menuFade = document.getElementById('menu-fade');
+        const iconOpen = document.getElementById('icon-open-fade');
+        const iconClose = document.getElementById('icon-close-fade');
+        const linkItems = document.querySelectorAll('.slide-up-item');
+
+        btnFade.addEventListener('click', () => {
+            const isHidden = menuFade.classList.contains('invisible');
+
+            if (isHidden) {
+                // OPEN
+                menuFade.classList.remove('invisible', 'opacity-0');
+
+                // Swap icons
+                iconOpen.classList.add('opacity-0', 'rotate-90', 'scale-50');
+                iconClose.classList.remove('opacity-0', '-rotate-90', 'scale-50');
+
+                // Stagger links
+                linkItems.forEach((item, index) => {
+                    setTimeout(() => {
+                        item.classList.remove('translate-y-4', 'opacity-0');
+                    }, index * 100);
+                });
+            } else {
+                // CLOSE
+                menuFade.classList.add('invisible', 'opacity-0');
+
+                iconOpen.classList.remove('opacity-0', 'rotate-90', 'scale-50');
+                iconClose.classList.add('opacity-0', '-rotate-90', 'scale-50');
+
+                linkItems.forEach(item => {
+                    item.classList.add('translate-y-4', 'opacity-0');
+                });
+            }
+        });
+
+        /* =================================================
+           LOGIC 3: SCALE MENU
+        ================================================= */
+        const btnScale = document.getElementById('btn-scale');
+        const menuScale = document.getElementById('menu-scale');
+        let isScaleOpen = false;
+
+        btnScale.addEventListener('click', (e) => {
+            e.stopPropagation();
+            isScaleOpen = !isScaleOpen;
+
+            if (isScaleOpen) {
+                menuScale.classList.remove('scale-90', 'opacity-0', 'invisible');
+                menuScale.classList.add('scale-100', 'opacity-100');
+            } else {
+                closeScaleMenu();
+            }
+        });
+
+        // Close when clicking outside
+        document.addEventListener('click', (e) => {
+            if (isScaleOpen && !menuScale.contains(e.target) && !btnScale.contains(e.target)) {
+                closeScaleMenu();
+            }
+        });
+
+        function closeScaleMenu() {
+            isScaleOpen = false;
+            menuScale.classList.add('scale-90', 'opacity-0', 'invisible');
+            menuScale.classList.remove('scale-100', 'opacity-100');
+        }
+    </script>
+</body>
+</html>
